@@ -1,0 +1,36 @@
+import type { Metadata } from 'next'
+import { Poppins, Inter } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/next'
+import './globals.css'
+
+const poppins = Poppins({ 
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-poppins"
+});
+
+const inter = Inter({ 
+  subsets: ["latin"],
+  variable: "--font-inter"
+});
+
+export const metadata: Metadata = {
+  title: 'Vertex Precision Components | CNC Machining Services',
+  description: 'Precision CNC machining services for automotive, industrial machinery, and engineering applications. Located in Pune, India with 8+ years of manufacturing excellence.',
+  keywords: 'CNC machining, precision engineering, manufacturing, automotive components, industrial machinery, Pune, India',
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
+  return (
+    <html lang="en">
+      <body className={`${poppins.variable} ${inter.variable} font-sans antialiased`}>
+        {children}
+        <Analytics />
+      </body>
+    </html>
+  )
+}
